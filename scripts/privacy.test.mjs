@@ -17,7 +17,8 @@ for (const path of ["privacidade", "excluir-conta"]) {
     assert.match(html, /desistir da exclusão[^.]*mantém as condições anteriores/);
     assert.match(html, /prazo mínimo de guarda é de 20 anos a partir do último registro/);
     assert.match(html, /não significam que o descarte ocorre automaticamente/);
-    assert.match(html, /mailto:suporte@bodymotion.pro/);
+    // A ofuscação de e-mail da Cloudflare depende de JavaScript para revelar o contato.
+    assert.match(html, /<!--email_off--><a href="mailto:suporte@bodymotion\.pro[^"]*">suporte@bodymotion\.pro<\/a><!--\/email_off-->/);
     if (path === "excluir-conta") {
       assert.match(html, /podem ocorrer cobranças[\s\S]*href="https:\/\/app\.bodymotion\.pro\/excluir-conta"/);
     }
