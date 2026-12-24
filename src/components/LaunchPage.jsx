@@ -31,7 +31,14 @@ export default function LaunchPage() {
         </div>
         <InterestForm />
       </main>
-      <footer className="launch-shell launch-footer"><span>© 2026 Bodymotion.</span><span>Feito no Brasil. Pensado para a sua rotina.</span></footer>
+      <footer className="launch-shell launch-footer">
+        <span>© 2026 Bodymotion.</span>
+        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-5 text-white/80 underline underline-offset-4">
+          <a className="py-3" href="/privacidade/">Privacidade</a>
+          <a className="py-3" href="/excluir-conta/">Excluir conta</a>
+        </nav>
+        <span>Feito no Brasil. Pensado para a sua rotina.</span>
+      </footer>
     </div>
   );
 }

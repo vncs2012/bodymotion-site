@@ -7,7 +7,8 @@ const LINKS = [
   { label: "Plataforma", href: "#plataforma" },
   { label: "Planos", href: "#planos" },
   { label: "Perguntas", href: "#perguntas" },
-  { label: "Privacidade", href: "#privacidade" },
+  { label: "Privacidade", href: "/privacidade/" },
+  { label: "Excluir conta", href: "/excluir-conta/" },
   { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { label: "Entrar", href: APP_URL },
 ];
@@ -28,7 +29,7 @@ export default function Footer() {
             <a
               key={link.label}
               href={link.href}
-              className="flex min-h-11 items-center text-sm font-semibold text-white/80 transition-colors hover:text-bm-cyan sm:min-h-0"
+              className="flex min-h-11 items-center [overflow-wrap:anywhere] text-sm font-semibold text-white/80 transition-colors hover:text-bm-cyan sm:min-h-0"
             >
               {link.label}
             </a>
