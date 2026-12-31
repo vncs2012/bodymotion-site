@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import { sentryVitePlugin } from "@sentry/vite-plugin";
+import { buildSentryPluginOptions } from "./scripts/sentry-plugin-options.js";
 import rustrakRelease from "./rustrak-release.json";
 
 export default defineConfig(({ mode, command, isSsrBuild }) => {
@@ -12,13 +13,15 @@ export default defineConfig(({ mode, command, isSsrBuild }) => {
   const mapas = command === "build" && mode === "production" && !isSsrBuild && !!env.RUSTRAK_SOURCEMAP_TOKEN;
   return {
     define: { "import.meta.env.VITE_RUSTRAK_RELEASE": JSON.stringify(release) },
-    plugins: [react(), mapas && sentryVitePlugin({
-      url: "https://logs.bodymotion.pro", org: "bodymotion", project: "bodymotion-site",
-      authToken: env.RUSTRAK_SOURCEMAP_TOKEN, telemetry: false,
-      release: { name: release || undefined, create: false, finalize: false, deploy: false },
-      sourcemaps: { filesToDeleteAfterUpload: ["./dist/**/*.map"] },
-    })],
-    build: { sourcemap: mapas ? "hidden" : false },
+    plugins: [react(), mapas && sentryVitePlugin(buildSentryPluginOptions({
+      releaseName: release,
+      authToken: env.RUSTRAK_SOURCEMAP_TOKEN,
+    }))],
+    build: {
+      // Preserva os navegadores atendidos antes da atualização do Vite.
+      target: ["es2020", "edge88", "firefox78", "chrome87", "safari14"],
+      sourcemap: mapas ? "hidden" : false,
+    },
     server: {
       proxy: {
         "/api": {
