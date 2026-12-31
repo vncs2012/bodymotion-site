@@ -127,16 +127,16 @@ export default function Hero() {
         <Reveal delay={120} className="shell">
           <dl className="grid grid-cols-2 gap-x-4 gap-y-5 border-t border-bm-mist py-7 lg:grid-cols-4 lg:gap-6">
             {HERO_FACTS.map((fact, i) => (
-              <div key={fact.title} className="flex items-start gap-3">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-bm-cyan-soft text-bm-ink">
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    {FACT_ICONS[i]}
-                  </svg>
-                </span>
-                <div>
-                  <dt className="font-display text-[15px] font-extrabold text-bm-ink">{fact.title}</dt>
-                  <dd className="mt-0.5 hidden text-sm font-medium leading-snug text-bm-slate lg:block">{fact.detail}</dd>
-                </div>
+              <div key={fact.title} className="relative min-h-[34px] pl-11">
+                <dt className="font-display text-[15px] font-extrabold text-bm-ink">
+                  <span className="absolute left-0 top-0.5 flex h-8 w-8 items-center justify-center rounded-full bg-bm-cyan-soft text-bm-ink">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      {FACT_ICONS[i]}
+                    </svg>
+                  </span>
+                  {fact.title}
+                </dt>
+                <dd className="sr-only text-sm font-medium leading-snug text-bm-slate lg:not-sr-only lg:mt-0.5">{fact.detail}</dd>
               </div>
             ))}
           </dl>

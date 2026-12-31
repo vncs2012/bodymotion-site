@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
 import { iniciarRustrak, registrarVisitaRustrak } from "./utils/rustrak";
-import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/manrope/wght.css";
 import "./styles/globals.css";
 

@@ -15,6 +15,7 @@ export default {
           cyan: "#50b4e6", // ciano oficial da logomarca — cor única de ação
           "cyan-hover": "#3ea8e0", // hover do botão primário (texto navy, 5,3:1)
           "cyan-deep": "#2b95cc", // bordas/ícones do ciano — nunca texto pequeno sobre branco
+          "cyan-text": "#176b96", // texto e links sobre branco ou papel
           "cyan-soft": "#eaf5fc", // tint de apoio
           paper: "#f6f9fd", // fundo claro padrão
           mist: "#dfe9f4", // linhas e bordas suaves

@@ -93,11 +93,19 @@ renderizado pelo React, nunca o fallback.
 ## Rodar localmente
 
 ```bash
-npm install
+npm ci          # Node.js ^20.19.0 || >=22.12.0 <23.0.0 || >=23.2.0
+npm test         # formulários, privacidade e configuração do Sentry
 npm run dev      # desenvolvimento
 npm run build    # build de produção (cliente + SSR + pré-render)
 npm run preview  # preview do build
 ```
+
+Para validar a divulgação e o site completo, execute `VITE_SITE_MODE=launch npm run build`
+e `VITE_SITE_MODE=full npm run build`. Cada execução substitui o conteúdo de `dist/`.
+
+O CSS segue os [requisitos do Tailwind 4](https://tailwindcss.com/docs/upgrade-guide#browser-requirements)
+para Safari 16.4+, Chrome 111+ e Firefox 128+. Os alvos de JavaScript em
+`vite.config.js` não garantem compatibilidade visual com navegadores anteriores.
 
 ## Variáveis de ambiente
 

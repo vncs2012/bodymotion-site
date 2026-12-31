@@ -57,8 +57,8 @@ function PlatformRow({ group, imageLeft, delay }) {
 
   const textBlock = (
     <div className={imageLeft ? "" : "lg:order-1"}>
-      <p className="text-[15px] font-extrabold text-bm-cyan-deep">{group.eyebrow}</p>
-      <h3 className="mt-2 font-display text-2xl font-extrabold text-bm-ink sm:text-[30px]">{group.title}</h3>
+      <p className="text-[15px] font-extrabold text-bm-cyan-text">{group.eyebrow}</p>
+      <h3 className="mt-2 font-display text-2xl font-extrabold text-bm-ink sm:text-[30px] sm:leading-8">{group.title}</h3>
       <p className="mt-3 text-base leading-relaxed text-bm-slate">{group.description}</p>
       <ul className="mt-4 space-y-3">
         {group.bullets.map((bullet) => (

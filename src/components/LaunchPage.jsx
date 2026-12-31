@@ -19,7 +19,7 @@ export default function LaunchPage() {
           <p className="launch-eyebrow flex flex-wrap items-center gap-2">
             <svg viewBox="0 0 20 20" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="m10 2 2.2 5.8L18 10l-5.8 2.2L10 18l-2.2-5.8L2 10l5.8-2.2L10 2Z" /></svg>
             Avaliação física com IA
-            <span className="rounded-full border border-bm-cyan/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">Beta</span>
+            <span className="rounded-full border border-bm-cyan/30 px-2 py-0.5 text-[10px] leading-5 font-bold uppercase tracking-wider">Beta</span>
           </p>
           <h1 className="launch-title">
             Prontuário, avaliação física e dieta{" "}

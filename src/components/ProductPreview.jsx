@@ -16,6 +16,7 @@ export default function ProductPreview({ screens }) {
   const [isVisible, setIsVisible] = useState(true);
   const dialogRef = useRef(null);
   const triggerRef = useRef(null);
+  const playbackRef = useRef(null);
   const touchRef = useRef(null);
   const screen = screens[activeIndex];
 
@@ -61,7 +62,10 @@ export default function ProductPreview({ screens }) {
       onPointerEnter={(event) => { if (event.pointerType !== "touch") setIsHovered(true); }}
       onPointerLeave={() => setIsHovered(false)}
       onFocusCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setIsPlaying(false);
+        // O clique no controle já alterna a reprodução depois de receber o foco.
+        if (event.target !== playbackRef.current && !event.currentTarget.contains(event.relatedTarget)) {
+          setIsPlaying(false);
+        }
       }}
       onKeyDown={(event) => {
         if (isExpanded || event.target.tagName === "SELECT") return;
@@ -115,7 +119,7 @@ export default function ProductPreview({ screens }) {
           <span className="launch-slide-count" aria-label={`Tela ${activeIndex + 1} de ${screens.length}`}>{String(activeIndex + 1).padStart(2, "0")}<span> / {String(screens.length).padStart(2, "0")}</span></span>
           <button type="button" className="launch-carousel-control" aria-label="Tela anterior" onClick={() => selectScreen(activeIndex - 1)}><Arrow previous /></button>
           <button type="button" className="launch-carousel-control" aria-label="Próxima tela" onClick={() => selectScreen(activeIndex + 1)}><Arrow /></button>
-          <button type="button" className="launch-carousel-control" aria-label={isPlaying ? "Pausar troca automática" : "Iniciar troca automática"} onClick={() => setIsPlaying(value => !value)}>
+          <button ref={playbackRef} type="button" className="launch-carousel-control" aria-label={isPlaying ? "Pausar troca automática" : "Iniciar troca automática"} onClick={() => setIsPlaying(value => !value)}>
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">{isPlaying ? <path d="M5.5 4h3v12h-3zm6 0h3v12h-3z" /> : <path d="m6 3 10 7-10 7V3Z" />}</svg>
           </button>
           <button

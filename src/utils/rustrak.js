@@ -34,11 +34,18 @@ export function iniciarRustrak() {
   const release = import.meta.env.VITE_RUSTRAK_RELEASE || undefined;
   Sentry.init({
     dsn, environment: ambiente, release,
-    sendDefaultPii: false, enableLogs: true, maxBreadcrumbs: 0, tracesSampleRate: 0.25,
+    // O Rustrak recebe transações. No modo stream, o SDK 11 ignora beforeSendTransaction.
+    traceLifecycle: 'static',
+    dataCollection: {
+      userInfo: false, cookies: false, httpHeaders: false, httpBodies: [], urlQueryParams: false,
+      graphQL: { document: false, variables: false },
+      genAI: { inputs: false, outputs: false }, mcp: { inputs: false, outputs: false },
+      databaseQueryData: false, queues: false, stackFrameVariables: false, frameContextLines: 0,
+    },
+    enableLogs: true, maxBreadcrumbs: 0, tracesSampleRate: 0.25,
     tracePropagationTargets: [],
     integrations: [Sentry.browserTracingIntegration({
-      traceFetch: false, traceXHR: false, enableInp: true, beforeStartSpan: (op) => ({ ...op, name: pagina }),
-      _experiments: { enableStandaloneClsSpans: true },
+      traceFetch: false, traceXHR: false, beforeStartSpan: (op) => ({ ...op, name: pagina }),
     })],
     beforeSend(evento) {
       const erros = evento.exception?.values;
@@ -65,7 +72,7 @@ export function iniciarRustrak() {
         spans: [],
       };
     },
-    beforeSendSpan(span) {
+    beforeSendSpan: Sentry.withStaticSpan((span) => {
       const medidas = metricasDoNavegador(span.measurements);
       const carregamento = span.data?.['sentry.pageload.span_id'];
       const avulso = span.op === 'ui.webvital.cls' || span.op?.startsWith('ui.interaction.');
@@ -76,7 +83,7 @@ export function iniciarRustrak() {
         Object.assign(data, { 'sentry.pageload.span_id': carregamento });
       }
       return { ...span, description: span.op, data, measurements: medidas };
-    },
+    }),
   });
   Sentry.logger.info('Site Bodymotion inicializado');
 }

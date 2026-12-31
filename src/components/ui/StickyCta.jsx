@@ -62,7 +62,7 @@ export default function StickyCta({ drawerOpen = false }) {
       }`}
       aria-hidden={!visible}
     >
-      <div className="flex h-16 items-center gap-3 border-t border-bm-mist bg-white/95 px-4 shadow-[0_-8px_24px_-12px_rgba(34,37,90,0.25)] backdrop-blur">
+      <div className="flex h-16 items-center gap-3 border-t border-bm-mist bg-white/95 px-4 shadow-[0_-8px_24px_-12px_rgba(34,37,90,0.25)] backdrop-blur-sm">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-extrabold text-bm-ink">14 dias grátis</p>
           <p className="truncate text-xs font-semibold text-bm-slate">sem compromisso</p>

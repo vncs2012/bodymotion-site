@@ -19,8 +19,6 @@ export default function ProductFrame({
   toolbar,
   imageId,
 }) {
-  const priorityAttrs = priority ? { fetchpriority: "high" } : {};
-
   return (
     <figure
       className={`overflow-hidden rounded-2xl border border-bm-mist bg-white shadow-frame ${className}`}
@@ -52,7 +50,7 @@ export default function ProductFrame({
           loading={priority ? "eager" : "lazy"}
           decoding={priority ? undefined : "async"}
           className="block h-auto w-full"
-          {...priorityAttrs}
+          fetchPriority={priority ? "high" : undefined}
         />
       </picture>
     </figure>

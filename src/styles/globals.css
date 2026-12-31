@@ -1,10 +1,14 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss" source(none);
+@config "../../tailwind.config.js";
 
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  button:enabled,
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 
   body {
@@ -17,7 +21,7 @@
   }
 
   :focus-visible {
-    @apply outline-none ring-2 ring-bm-cyan ring-offset-2 ring-offset-white;
+    @apply outline-hidden ring-2 ring-bm-cyan ring-offset-2 ring-offset-white;
   }
 
   :target {
@@ -26,6 +30,12 @@
 }
 
 @layer components {
+  /* No Fontsource 6, o eixo óptico em 14 preserva a largura original dos títulos. */
+  .font-display,
+  .launch-title {
+    font-variation-settings: "opsz" 14;
+  }
+
   .launch-page {
     @apply flex min-h-screen flex-col bg-bm-night text-bm-ink;
     min-height: 100svh;
@@ -170,7 +180,7 @@
   }
 
   .launch-input {
-    @apply mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-bm-mist bg-white px-3 py-2.5 text-base font-medium text-bm-ink outline-none transition placeholder:text-slate-500 focus:border-bm-cyan focus:ring-2 focus:ring-bm-cyan/25 disabled:opacity-60;
+    @apply mt-1.5 min-h-11 w-full min-w-0 rounded-xl border border-bm-mist bg-white px-3 py-2.5 text-base font-medium text-bm-ink outline-hidden transition placeholder:text-slate-500 focus:border-bm-cyan focus:ring-2 focus:ring-bm-cyan/25 disabled:opacity-60;
   }
 
   .skip-link {
@@ -310,7 +320,7 @@
   }
 
   .chip-input:focus-visible + .chip-label {
-    @apply outline-none ring-2 ring-bm-cyan ring-offset-2 ring-offset-white;
+    @apply outline-hidden ring-2 ring-bm-cyan ring-offset-2 ring-offset-white;
   }
 }
 

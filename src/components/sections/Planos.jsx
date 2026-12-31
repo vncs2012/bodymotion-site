@@ -160,7 +160,7 @@ export default function Planos({ onOpenDemo }) {
             <button
               type="button"
               onClick={onOpenDemo}
-              className="inline-flex min-h-[44px] items-center lg:min-h-0 font-bold text-bm-cyan-deep underline underline-offset-4"
+              className="inline-flex min-h-[44px] items-center lg:min-h-0 font-bold text-bm-cyan-text underline underline-offset-4"
             >
               fale com a equipe
             </button>

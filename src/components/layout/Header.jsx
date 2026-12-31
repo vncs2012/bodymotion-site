@@ -63,7 +63,7 @@ export default function Header() {
       ref={headerRef}
       className={`fixed inset-x-0 top-0 z-50 h-16 transition-colors duration-300 lg:h-[72px] ${
         isPastHero
-          ? "border-b border-bm-mist bg-white/95 shadow-sm backdrop-blur-lg"
+          ? "border-b border-bm-mist bg-white/95 shadow-xs backdrop-blur-lg"
           : isOverHero
           ? "border-b border-white/10 bg-bm-night/90 backdrop-blur-lg"
           : "bg-transparent"

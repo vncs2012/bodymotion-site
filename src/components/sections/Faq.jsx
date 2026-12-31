@@ -16,7 +16,7 @@ export default function Faq() {
             Não achou a sua dúvida? Escreva para{" "}
             <a
               href="mailto:comercial@bodymotion.pro"
-              className="font-bold text-bm-cyan-deep underline-offset-4 hover:underline"
+              className="font-bold text-bm-cyan-text underline-offset-4 hover:underline"
             >
               comercial@bodymotion.pro
             </a>

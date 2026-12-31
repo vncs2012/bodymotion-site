@@ -169,7 +169,7 @@ export default function DemoDrawer({ open, onOpenChange }) {
   };
 
   const inputClass =
-    "mt-2 w-full rounded-xl border border-bm-mist bg-white px-4 py-3 text-sm font-semibold text-bm-ink outline-none transition placeholder:font-medium placeholder:text-slate-400 focus:border-bm-cyan focus:ring-2 focus:ring-bm-cyan/25";
+    "mt-2 w-full rounded-xl border border-bm-mist bg-white px-4 py-3 text-sm font-semibold text-bm-ink outline-hidden transition placeholder:font-medium placeholder:text-slate-400 focus:border-bm-cyan focus:ring-2 focus:ring-bm-cyan/25";
 
   return (
     <dialog
@@ -269,7 +269,7 @@ export default function DemoDrawer({ open, onOpenChange }) {
 
             <p className="text-xs leading-relaxed text-bm-slate">
               Usamos seus dados apenas para retorno comercial. Prefere escrever?{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-bm-cyan-deep underline-offset-4 hover:underline">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="font-bold text-bm-cyan-text underline-offset-4 hover:underline">
                 {CONTACT_EMAIL}
               </a>
             </p>
